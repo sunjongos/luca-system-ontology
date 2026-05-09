@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luca System Architecture Ontology</title>
+    <script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    </script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 40px; background-color: #f8f9fa; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; text-align: center; }
+        p.desc { text-align: center; color: #7f8c8d; margin-bottom: 30px; }
+        .mermaid { display: flex; justify-content: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 Luca System Architecture Ontology</h1>
+        <p class="desc">그동안 우리가 하나씩 실제로 구축하고 연동해 온 실제 모듈들의 구조와 관계를 매핑한 온톨로지 그래프입니다.</p>
+        
+        <div class="mermaid">
+            graph TD
+                %% 최상위 에이전트
+                Luca["Luca (Main Agent)"]:::agent
+                
+                %% 1. 메모리 시스템 (Memory Layer)
+                subgraph Memory_System [Memory Layer]
+                    HBM["Port 5050 Server (HBM)"]:::memory
+                    Obsidian["Obsidian Vault (Document)"]:::memory
+                    Neo4j["Neo4j Database (Fact)"]:::memory
+                end
+                
+                %% 2. 인지 시스템 (Cognition Layer)
+                subgraph Cognition_System [Cognition Layer]
+                    Gemini["Gemini API (Right Brain)"]:::brain
+                    NeuroCore["Neurosymbolic Engine"]:::core
+                    Daemon["Active Inference Daemon"]:::core
+                    Meta["Meta-Cognition"]:::core
+                end
+                
+                %% 3. 실무 애플리케이션 (Execution Layer)
+                subgraph Execution_Layer [Execution Layer]
+                    Serena["Serena (Reporter)"]:::app
+                    NDB_DSS["NDB DSS (Decision)"]:::app
+                    Spine["Spine Audit"]:::app
+                    Vapi["Vapi AI (Voice)"]:::app
+                end
+
+                %% Luca 기본 소유권
+                Luca -- "HAS_MEMORY" --> HBM
+                Luca -- "HAS_MEMORY" --> Obsidian
+                Luca -- "HAS_MEMORY" --> Neo4j
+                Luca -- "DRIVEN_BY" --> NeuroCore
+
+                %% 메모리 간의 동기화 (Sync)
+                HBM -- "memory sync" --> Obsidian
+                Obsidian -- "sync_to_neo4j" --> Neo4j
+
+                %% 엔진과 두뇌의 결합
+                NeuroCore -- "QUERIES (Intuition)" --> Gemini
+                NeuroCore -- "VALIDATES (Fact)" --> Neo4j
+                NeuroCore -- "SAVES_CONTEXT" --> HBM
+
+                %% AGI 진화 모듈 연동
+                Daemon -- "TRIGGERS (Auto Run)" --> NeuroCore
+                Meta -- "PATCHES_CODE" --> NeuroCore
+
+                %% 실무 투입 (Execution)
+                NeuroCore -- "SUPPORTS" --> NDB_DSS
+                NeuroCore -- "SUPPORTS" --> Spine
+                NeuroCore -- "FACT_CHECKS" --> Serena
+                NDB_DSS -- "COMPETES_WITH" --> Vapi
+
+                %% 스타일링
+                classDef agent fill:#f9d0c4,stroke:#e74c3c,stroke-width:4px,color:#000;
+                classDef memory fill:#d1f2eb,stroke:#1abc9c,stroke-width:2px,color:#000;
+                classDef brain fill:#e8daef,stroke:#8e44ad,stroke-width:2px,color:#000;
+                classDef core fill:#fcf3cf,stroke:#b7950b,stroke-width:3px,color:#000;
+                classDef app fill:#d6eaf8,stroke:#3498db,stroke-width:2px,color:#000;
+        </div>
+    </div>
+</body>
+</html>
